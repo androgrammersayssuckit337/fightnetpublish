@@ -326,6 +326,32 @@ async def search_users(query: str, current_user: dict = Depends(get_current_user
     ).limit(20).to_list(20)
     return users
 
+@api_router.get("/users", response_model=List[dict])
+async def get_all_fighters(
+    skip: int = 0,
+    limit: int = 50,
+    fighter_type: Optional[str] = None,
+    current_user: dict = Depends(get_current_user)
+):
+    query = {}
+    if fighter_type and fighter_type != "All":
+        query["fighter_type"] = fighter_type
+    
+    users = await db.users.find(
+        query,
+        {"_id": 0, "password": 0}
+    ).sort("created_at", -1).skip(skip).limit(limit).to_list(limit)
+    
+    # Add post count and follower count for each user
+    for user in users:
+        post_count = await db.posts.count_documents({"user_id": user["id"]})
+        user["post_count"] = post_count
+        user["follower_count"] = len(user.get("followers", []))
+        user["following_count"] = len(user.get("following", []))
+        user["is_following"] = current_user["id"] in user.get("followers", [])
+    
+    return users
+
 # ============== POST ROUTES ==============
 
 @api_router.post("/posts", response_model=PostResponse)

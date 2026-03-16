@@ -1,6 +1,6 @@
 import { Outlet, Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/App";
-import { Home, User, MessageCircle, LogOut, Plus, ShoppingBag, Heart, MapPin, Crown } from "lucide-react";
+import { Home, User, MessageCircle, LogOut, Plus, ShoppingBag, Heart, MapPin, Crown, Users, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -14,11 +14,19 @@ import CreatePostModal from "@/components/CreatePostModal";
 
 const API_BASE = process.env.REACT_APP_BACKEND_URL;
 
+const SIDEBAR_LINKS = [
+  { path: "/store", icon: ShoppingBag, label: "Gear Shop" },
+  { path: "/donate", icon: Heart, label: "Donate" },
+  { path: "/gyms", icon: MapPin, label: "Gym Locator" },
+  { path: "/pro", icon: Crown, label: "PRO", special: true },
+];
+
 export default function Layout() {
   const { user, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
   const [showCreatePost, setShowCreatePost] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const isActive = (path) => {
     if (path === "/") return location.pathname === "/";
@@ -36,83 +44,69 @@ export default function Layout() {
     return `${API_BASE}${photoUrl}`;
   };
 
+  // Pages that should show the sidebar
+  const showSidebar = ["/", "/fighters"].includes(location.pathname) || location.pathname.startsWith("/profile");
+
   return (
     <div className="min-h-screen bg-fight-black">
       {/* Header */}
       <header className="sticky top-0 z-50 bg-fight-black/95 backdrop-blur border-b border-fight-concrete">
-        <div className="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2" data-testid="logo-link">
-            <div className="flex items-center">
-              <span className="font-anton text-2xl text-white tracking-wide">FIGHT</span>
-              <span className="font-anton text-2xl text-fight-red tracking-wide">NET</span>
-            </div>
+            <span className="font-anton text-xl text-white tracking-wide">FIGHT</span>
+            <span className="font-anton text-xl text-fight-red tracking-wide">NET</span>
           </Link>
 
-          {/* Navigation */}
-          <nav className="flex items-center gap-1">
+          {/* Core Nav - Desktop */}
+          <nav className="hidden md:flex items-center gap-1">
             <Link
               to="/"
-              className={`p-3 rounded-sm transition-colors ${
-                isActive("/") && location.pathname === "/" ? "text-fight-red" : "text-gray-400 hover:text-white"
+              className={`flex items-center gap-2 px-4 py-2 rounded-sm transition-colors font-barlow text-sm font-medium uppercase tracking-wider ${
+                isActive("/") && location.pathname === "/"
+                  ? "text-fight-red bg-fight-red/10"
+                  : "text-gray-400 hover:text-white hover:bg-fight-charcoal"
               }`}
               data-testid="nav-home"
             >
-              <Home size={22} />
+              <Home size={18} />
+              <span>Feed</span>
+            </Link>
+            <Link
+              to="/fighters"
+              className={`flex items-center gap-2 px-4 py-2 rounded-sm transition-colors font-barlow text-sm font-medium uppercase tracking-wider ${
+                isActive("/fighters")
+                  ? "text-fight-red bg-fight-red/10"
+                  : "text-gray-400 hover:text-white hover:bg-fight-charcoal"
+              }`}
+              data-testid="nav-fighters"
+            >
+              <Users size={18} />
+              <span>Fighters</span>
             </Link>
             <Link
               to="/messages"
-              className={`p-3 rounded-sm transition-colors ${
-                isActive("/messages") ? "text-fight-red" : "text-gray-400 hover:text-white"
+              className={`flex items-center gap-2 px-4 py-2 rounded-sm transition-colors font-barlow text-sm font-medium uppercase tracking-wider ${
+                isActive("/messages")
+                  ? "text-fight-red bg-fight-red/10"
+                  : "text-gray-400 hover:text-white hover:bg-fight-charcoal"
               }`}
               data-testid="nav-messages"
             >
-              <MessageCircle size={22} />
+              <MessageCircle size={18} />
+              <span>Messages</span>
             </Link>
             <Link
               to={`/profile/${user?.id}`}
-              className={`p-3 rounded-sm transition-colors ${
-                isActive("/profile") ? "text-fight-red" : "text-gray-400 hover:text-white"
+              className={`flex items-center gap-2 px-4 py-2 rounded-sm transition-colors font-barlow text-sm font-medium uppercase tracking-wider ${
+                isActive("/profile")
+                  ? "text-fight-red bg-fight-red/10"
+                  : "text-gray-400 hover:text-white hover:bg-fight-charcoal"
               }`}
               data-testid="nav-profile"
             >
-              <User size={22} />
-            </Link>
-            <Link
-              to="/store"
-              className={`p-3 rounded-sm transition-colors ${
-                isActive("/store") ? "text-fight-red" : "text-gray-400 hover:text-white"
-              }`}
-              data-testid="nav-store"
-            >
-              <ShoppingBag size={22} />
-            </Link>
-            <Link
-              to="/donate"
-              className={`p-3 rounded-sm transition-colors ${
-                isActive("/donate") ? "text-fight-red" : "text-gray-400 hover:text-white"
-              }`}
-              data-testid="nav-donate"
-            >
-              <Heart size={22} />
-            </Link>
-            <Link
-              to="/gyms"
-              className={`p-3 rounded-sm transition-colors ${
-                isActive("/gyms") ? "text-fight-red" : "text-gray-400 hover:text-white"
-              }`}
-              data-testid="nav-gyms"
-            >
-              <MapPin size={22} />
-            </Link>
-            <Link
-              to="/pro"
-              className={`p-3 rounded-sm transition-colors ${
-                isActive("/pro") ? "text-yellow-500" : "text-yellow-600 hover:text-yellow-400"
-              }`}
-              data-testid="nav-pro"
-            >
-              <Crown size={22} />
+              <User size={18} />
+              <span>Profile</span>
             </Link>
           </nav>
 
@@ -120,19 +114,28 @@ export default function Layout() {
           <div className="flex items-center gap-3">
             <Button
               onClick={() => setShowCreatePost(true)}
-              className="bg-fight-red hover:bg-red-700 text-white font-barlow font-bold uppercase tracking-wider rounded-sm h-9 px-4"
+              className="bg-fight-red hover:bg-red-700 text-white font-barlow font-bold uppercase tracking-wider rounded-sm h-9 px-4 text-xs"
               data-testid="create-post-btn"
             >
-              <Plus size={18} className="mr-1" />
+              <Plus size={16} className="mr-1" />
               Post
             </Button>
 
+            {/* Mobile menu toggle */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden text-gray-400 hover:text-white p-2"
+              data-testid="mobile-menu-toggle"
+            >
+              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button className="focus:outline-none" data-testid="user-menu-trigger">
-                  <Avatar className="h-9 w-9 border border-fight-concrete">
+                <button className="hidden md:block focus:outline-none" data-testid="user-menu-trigger">
+                  <Avatar className="h-8 w-8 border border-fight-concrete">
                     <AvatarImage src={getAvatarUrl(user?.profile_photo)} />
-                    <AvatarFallback className="bg-fight-charcoal text-white font-barlow">
+                    <AvatarFallback className="bg-fight-charcoal text-white font-barlow text-sm">
                       {user?.username?.[0]?.toUpperCase() || "F"}
                     </AvatarFallback>
                   </Avatar>
@@ -162,12 +165,123 @@ export default function Layout() {
             </DropdownMenu>
           </div>
         </div>
+
+        {/* Mobile Nav Menu */}
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-fight-concrete bg-fight-black/95 backdrop-blur">
+            <nav className="px-4 py-3 space-y-1">
+              {[
+                { path: "/", icon: Home, label: "Feed" },
+                { path: "/fighters", icon: Users, label: "Fighters" },
+                { path: "/messages", icon: MessageCircle, label: "Messages" },
+                { path: `/profile/${user?.id}`, icon: User, label: "Profile" },
+                ...SIDEBAR_LINKS,
+              ].map((item) => (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex items-center gap-3 px-3 py-2.5 rounded-sm transition-colors font-barlow text-sm font-medium uppercase tracking-wider ${
+                    isActive(item.path)
+                      ? "text-fight-red bg-fight-red/10"
+                      : item.special
+                      ? "text-yellow-500 hover:bg-fight-charcoal"
+                      : "text-gray-400 hover:text-white hover:bg-fight-charcoal"
+                  }`}
+                  data-testid={`mobile-nav-${item.label.toLowerCase().replace(" ", "-")}`}
+                >
+                  <item.icon size={18} />
+                  <span>{item.label}</span>
+                </Link>
+              ))}
+              <button
+                onClick={() => { handleLogout(); setMobileMenuOpen(false); }}
+                className="flex items-center gap-3 px-3 py-2.5 rounded-sm transition-colors font-barlow text-sm font-medium uppercase tracking-wider text-fight-red hover:bg-fight-charcoal w-full text-left"
+                data-testid="mobile-nav-logout"
+              >
+                <LogOut size={18} />
+                <span>Logout</span>
+              </button>
+            </nav>
+          </div>
+        )}
       </header>
 
       {/* Main Content */}
-      <main className="max-w-4xl mx-auto px-4 py-6">
-        <Outlet />
-      </main>
+      {showSidebar ? (
+        <div className="max-w-7xl mx-auto px-4 py-6">
+          <div className="flex gap-6">
+            {/* Feed / Main Content - Left */}
+            <main className="flex-1 min-w-0 max-w-2xl">
+              <Outlet />
+            </main>
+
+            {/* Right Sidebar */}
+            <aside className="hidden lg:block w-72 flex-shrink-0 space-y-4">
+              {/* Quick Links */}
+              <div className="bg-fight-charcoal border border-fight-concrete rounded-sm p-4">
+                <h3 className="font-anton text-sm text-gray-400 uppercase tracking-wider mb-3">Explore</h3>
+                <div className="space-y-1">
+                  {SIDEBAR_LINKS.map((item) => (
+                    <Link
+                      key={item.path}
+                      to={item.path}
+                      className={`flex items-center gap-3 px-3 py-2.5 rounded-sm transition-all font-barlow text-sm font-medium ${
+                        isActive(item.path)
+                          ? "text-fight-red bg-fight-red/10"
+                          : item.special
+                          ? "text-yellow-500 hover:bg-fight-black hover:text-yellow-400"
+                          : "text-gray-300 hover:bg-fight-black hover:text-white"
+                      }`}
+                      data-testid={`sidebar-${item.label.toLowerCase().replace(" ", "-")}`}
+                    >
+                      <item.icon size={18} />
+                      <span>{item.label}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              {/* User Card */}
+              <div className="bg-fight-charcoal border border-fight-concrete rounded-sm p-4">
+                <Link to={`/profile/${user?.id}`} className="flex items-center gap-3 group">
+                  <Avatar className="h-10 w-10 border border-fight-concrete group-hover:border-fight-red transition-colors">
+                    <AvatarImage src={getAvatarUrl(user?.profile_photo)} />
+                    <AvatarFallback className="bg-fight-black text-fight-red font-anton">
+                      {user?.username?.[0]?.toUpperCase() || "F"}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className="min-w-0">
+                    <p className="text-white font-barlow font-medium text-sm truncate group-hover:text-fight-red transition-colors">
+                      {user?.first_name}
+                    </p>
+                    <p className="text-gray-500 text-xs font-barlow">@{user?.username}</p>
+                  </div>
+                </Link>
+                <div className="flex items-center gap-2 mt-3">
+                  <span className="px-2 py-0.5 bg-fight-red/20 text-fight-red font-barlow text-xs font-semibold rounded-sm">
+                    {user?.fighter_type}
+                  </span>
+                  {user?.gym && (
+                    <span className="text-gray-500 font-barlow text-xs truncate">{user?.gym}</span>
+                  )}
+                </div>
+              </div>
+
+              {/* Footer text */}
+              <div className="px-2">
+                <p className="text-gray-600 font-barlow text-xs">
+                  FightNet &mdash; Combat Sports Social Network
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      ) : (
+        <main className="max-w-5xl mx-auto px-4 py-6">
+          <Outlet />
+        </main>
+      )}
 
       {/* Create Post Modal */}
       <CreatePostModal open={showCreatePost} onClose={() => setShowCreatePost(false)} />

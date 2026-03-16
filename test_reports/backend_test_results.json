@@ -5,127 +5,127 @@
       "test": "API Root",
       "status": "PASS",
       "details": "Status: 200",
-      "timestamp": "2026-02-21T02:11:27.724839"
+      "timestamp": "2026-03-16T08:08:10.931361"
     },
     {
       "test": "Health Check",
       "status": "PASS",
       "details": "Status: 200",
-      "timestamp": "2026-02-21T02:11:27.882356"
+      "timestamp": "2026-03-16T08:08:11.031912"
     },
     {
       "test": "User Registration",
       "status": "PASS",
       "details": "Status: 200",
-      "timestamp": "2026-02-21T02:11:28.257843"
+      "timestamp": "2026-03-16T08:08:11.385647"
     },
     {
       "test": "Token Generation",
       "status": "PASS",
       "details": "Token received",
-      "timestamp": "2026-02-21T02:11:28.258451"
+      "timestamp": "2026-03-16T08:08:11.386319"
     },
     {
       "test": "Get Current User",
       "status": "PASS",
       "details": "Status: 200",
-      "timestamp": "2026-02-21T02:11:28.402215"
+      "timestamp": "2026-03-16T08:08:11.536279"
     },
     {
       "test": "Create Post",
       "status": "PASS",
       "details": "Status: 200",
-      "timestamp": "2026-02-21T02:11:28.553596"
+      "timestamp": "2026-03-16T08:08:11.643561"
     },
     {
       "test": "Get All Posts",
       "status": "PASS",
       "details": "Status: 200",
-      "timestamp": "2026-02-21T02:11:28.666018"
+      "timestamp": "2026-03-16T08:08:11.753448"
     },
     {
       "test": "Get Single Post",
       "status": "PASS",
       "details": "Status: 200",
-      "timestamp": "2026-02-21T02:11:28.769703"
+      "timestamp": "2026-03-16T08:08:11.884619"
     },
     {
       "test": "Get User Posts",
       "status": "PASS",
       "details": "Status: 200",
-      "timestamp": "2026-02-21T02:11:28.892797"
+      "timestamp": "2026-03-16T08:08:12.002972"
     },
     {
       "test": "Toggle Glove",
       "status": "PASS",
       "details": "Status: 200",
-      "timestamp": "2026-02-21T02:11:29.011864"
+      "timestamp": "2026-03-16T08:08:12.113024"
     },
     {
       "test": "Toggle KO",
       "status": "PASS",
       "details": "Status: 200",
-      "timestamp": "2026-02-21T02:11:29.123967"
+      "timestamp": "2026-03-16T08:08:12.216583"
     },
     {
       "test": "Delete Post",
       "status": "PASS",
       "details": "Status: 200",
-      "timestamp": "2026-02-21T02:11:29.245142"
+      "timestamp": "2026-03-16T08:08:12.315953"
     },
     {
       "test": "Create Post for Comments",
       "status": "PASS",
       "details": "Status: 200",
-      "timestamp": "2026-02-21T02:11:29.360401"
+      "timestamp": "2026-03-16T08:08:12.418044"
     },
     {
       "test": "Create Comment",
       "status": "PASS",
       "details": "Status: 200",
-      "timestamp": "2026-02-21T02:11:29.496860"
+      "timestamp": "2026-03-16T08:08:12.515614"
     },
     {
       "test": "Get Comments",
       "status": "PASS",
       "details": "Status: 200",
-      "timestamp": "2026-02-21T02:11:29.607206"
+      "timestamp": "2026-03-16T08:08:12.646619"
     },
     {
       "test": "Delete Comment",
       "status": "PASS",
       "details": "Status: 200",
-      "timestamp": "2026-02-21T02:11:29.731637"
+      "timestamp": "2026-03-16T08:08:12.764894"
     },
     {
       "test": "Delete Test Post",
       "status": "PASS",
       "details": "Status: 200",
-      "timestamp": "2026-02-21T02:11:29.831361"
+      "timestamp": "2026-03-16T08:08:12.884228"
     },
     {
       "test": "Get User Profile",
       "status": "PASS",
       "details": "Status: 200",
-      "timestamp": "2026-02-21T02:11:29.938838"
+      "timestamp": "2026-03-16T08:08:13.008515"
     },
     {
       "test": "Update Profile",
       "status": "PASS",
       "details": "Status: 200",
-      "timestamp": "2026-02-21T02:11:30.055473"
+      "timestamp": "2026-03-16T08:08:13.118587"
     },
     {
       "test": "Search Users",
       "status": "PASS",
       "details": "Status: 200",
-      "timestamp": "2026-02-21T02:11:30.166032"
+      "timestamp": "2026-03-16T08:08:13.216046"
     },
     {
       "test": "Get Conversations",
       "status": "PASS",
       "details": "Status: 200",
-      "timestamp": "2026-02-21T02:11:30.298738"
+      "timestamp": "2026-03-16T08:08:13.320067"
     }
   ],
   "success_rate": "100.0%"

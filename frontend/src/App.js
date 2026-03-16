@@ -13,6 +13,7 @@ import StorePage from "@/pages/StorePage";
 import DonatePage from "@/pages/DonatePage";
 import GymLocatorPage from "@/pages/GymLocatorPage";
 import ProPage from "@/pages/ProPage";
+import FightersPage from "@/pages/FightersPage";
 import Layout from "@/components/Layout";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -117,6 +118,7 @@ function App() {
             <Route path="/auth" element={!user ? <AuthPage /> : <Navigate to="/" />} />
             <Route element={user ? <Layout /> : <Navigate to="/auth" />}>
               <Route path="/" element={<FeedPage />} />
+              <Route path="/fighters" element={<FightersPage />} />
               <Route path="/profile/:userId" element={<ProfilePage />} />
               <Route path="/messages" element={<MessagesPage />} />
               <Route path="/messages/:userId" element={<MessagesPage />} />
