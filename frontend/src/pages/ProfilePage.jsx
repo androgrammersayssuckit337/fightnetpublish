@@ -361,11 +361,12 @@ export default function ProfilePage() {
 
       {/* Edit Profile Modal */}
       <Dialog open={showEditModal} onOpenChange={setShowEditModal}>
-        <DialogContent className="bg-fight-charcoal border-fight-concrete max-w-md">
+        <DialogContent className="bg-fight-charcoal border-fight-concrete max-w-md" aria-describedby="edit-profile-description">
           <DialogHeader>
             <DialogTitle className="font-anton text-2xl text-white uppercase">
               Edit Profile
             </DialogTitle>
+            <p id="edit-profile-description" className="sr-only">Edit your fighter profile details</p>
           </DialogHeader>
           <div className="space-y-4 mt-4">
             <div className="space-y-2">

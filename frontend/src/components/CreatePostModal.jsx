@@ -94,7 +94,7 @@ export default function CreatePostModal({ open, onClose }) {
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="bg-fight-charcoal border-fight-concrete max-w-lg">
+      <DialogContent className="bg-fight-charcoal border-fight-concrete max-w-lg" aria-describedby={undefined}>
         <DialogHeader>
           <DialogTitle className="font-anton text-2xl text-white uppercase tracking-wide">
             Share Your Training
